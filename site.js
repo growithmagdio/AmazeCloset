@@ -71,73 +71,34 @@ document.addEventListener('click', e => {
 $('#openList').onclick = () => $('#list').showModal();
 $('#openMenu').onclick = () => $('#menu').showModal();
 
-/* ── Hero film ──
-   Left alone, it plays and loops. Scrolling takes over: down runs it forward, up runs it back,
-   and it carries on playing from wherever the scroll left it. */
-const ACTS = [
-  [0, 'The rail', 'The rail rolls in', 'Sherwanis, gowns and court coats, ready before anyone arrives.', null],
-  [2.25, 'Midnight velvet', 'Midnight velvet sherwani', byId['midnight-velvet'].line, 'midnight-velvet'],
-  [4, 'Crimson velvet', 'Crimson velvet sherwani', byId['crimson-velvet'].line, 'crimson-velvet'],
-  [5.708, 'Ivory gown', 'Ivory embroidered gown', byId['ivory-gown'].line, 'ivory-gown'],
-  [7.542, 'Black velvet', 'Black velvet sherwani', byId['black-velvet'].line, 'black-velvet'],
-  [8.958, 'Everyone, once more', 'Everyone, once more', 'Four pieces, four people, one walk across the stage.', null],
-];
-const END = 14.45, LOOP = 13.96, RATE = .9;
+/* ── Hero film: plays and loops by itself. The chapter names jump to each costume. ── */
+const ACTS = [[0, 'The rail'], [2.25, 'Midnight velvet'], [4, 'Crimson velvet'], [5.708, 'Ivory gown'], [7.542, 'Black velvet'], [8.958, 'Everyone, once more']];
+const LOOP = 13.96, RATE = .9;
 const film = $('#film'), hero = $('.hero');
 $('#acts').innerHTML = ACTS.map((a, i) => `<button type="button" data-act="${i}" aria-label="Show: ${a[1]}">${a[1]}<i></i></button>`).join('');
-const tall = matchMedia('(max-aspect-ratio:4/5)').matches, src = tall ? 'media/film-tall.mp4' : 'media/film.mp4';
-film.poster = tall ? 'img/poster-tall.webp' : 'img/poster.webp';
+const tall = matchMedia('(max-aspect-ratio:4/5)').matches, src = tall ? 'media/film-tall.mp4?v=2' : 'media/film.mp4?v=2';
+film.poster = tall ? 'img/poster-tall.webp?v=2' : 'img/poster.webp?v=2';
 film.src = src;
-let target = 0, scrubbing = false, held = calm, idle, lastY = scrollY, act = -1, inView = true;
+let act = -1, inView = true;
 film.defaultPlaybackRate = film.playbackRate = RATE;
-const play = () => { if (!held && inView && !document.hidden) film.play().catch(() => {}); };
+const play = () => { if (!calm && inView && !document.hidden) film.play().catch(() => {}); };
 film.addEventListener('canplay', play);
-/* Some hosts don't allow seeking in a streamed file. If so, load the whole film and use that. */
-film.addEventListener('loadeddata', async () => {
-  if (film.src.startsWith('blob:') || (film.seekable.length && film.seekable.end(0) > 1)) return;
-  try { const b = await (await fetch(src)).blob(), t = film.currentTime; film.src = URL.createObjectURL(b); film.currentTime = t; play(); } catch {}
-});
-const wrapT = t => ((t % END) + END) % END;
-const gap = () => { let d = target - film.currentTime; return Math.abs(d) > END / 2 ? d - Math.sign(d) * END : d; };
-function chase() {
-  if (!scrubbing) return;
-  if (!film.seeking && film.readyState > 1) { const d = gap(); if (Math.abs(d) > .03) film.currentTime = wrapT(film.currentTime + d * .45); }
-  requestAnimationFrame(chase);
-}
-function scrubTo(t) {
-  target = wrapT(t);
-  if (!scrubbing) { scrubbing = true; film.pause(); requestAnimationFrame(chase); }
-  clearTimeout(idle); idle = setTimeout(() => { scrubbing = false; play(); }, 260);
-}
-$('#acts').onclick = e => { const b = e.target.closest('[data-act]'); if (b) { const i = +b.dataset.act; scrubbing = false; film.currentTime = ACTS[i][0] + (i ? .3 : 0); hero.classList.add('walk'); pinned = true; play(); } };
-let pinned = false;
-const setPause = () => { $('.cue').classList.toggle('off', held); $('#filmPause').setAttribute('aria-label', held ? 'Play the film' : 'Pause the film'); };
-$('#filmPause').onclick = () => { held = !held; held ? film.pause() : play(); setPause(); }; setPause();
+$('#acts').onclick = e => { const b = e.target.closest('[data-act]'); if (b) { const i = +b.dataset.act; film.currentTime = ACTS[i][0] + (i ? .3 : 0); play(); } };
 function tick() {
-  const t = film.currentTime, i = t >= LOOP ? 0 : ACTS.findLastIndex(a => t >= a[0] - .02);
-  const a = ACTS[Math.max(0, i)], end = ACTS[i + 1]?.[0] ?? LOOP, b = $('#acts').children;
-  if (i !== act && i >= 0) {
-    act = i; [...b].forEach((x, k) => x.classList.toggle('on', k === i));
-    $('#actName').textContent = a[2]; $('#actLine').textContent = a[3];
-    $('#actBtn').textContent = a[4] ? 'View this piece' : 'Browse the wardrobe'; $('#actBtn').dataset.piece = a[4] || '';
-  }
-  [...b].forEach((x, k) => x.style.setProperty('--p', k < i ? 1 : k > i ? 0 : Math.min(1, Math.max(0, (t - a[0]) / (end - a[0])))));
+  const t = film.currentTime, i = t >= LOOP ? 0 : Math.max(0, ACTS.findLastIndex(a => t >= a[0] - .02));
+  const end = ACTS[i + 1]?.[0] ?? LOOP, b = [...$('#acts').children];
+  if (i !== act) { act = i; b.forEach((x, k) => x.classList.toggle('on', k === i)); }
+  b.forEach((x, k) => x.style.setProperty('--p', k < i ? 1 : k > i ? 0 : Math.min(1, Math.max(0, (t - ACTS[i][0]) / (end - ACTS[i][0])))));
   if (inView) requestAnimationFrame(tick);
 }
-$('#actBtn').onclick = e => e.currentTarget.dataset.piece ? showPiece(e.currentTarget.dataset.piece) : $('#wardrobe').scrollIntoView();
 new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) { play(); requestAnimationFrame(tick); } else film.pause(); }).observe(hero);
+document.addEventListener('visibilitychange', () => document.hidden ? film.pause() : play());
 
 function onScroll() {
-  const y = scrollY, h = innerHeight, room = hero.offsetHeight - h, dy = y - lastY; lastY = y;
-  $('.top').classList.toggle('solid', y > room + h - 90); $('.wa').classList.toggle('show', y > room + h * .6);
-  if (y < room + 2 && dy) {
-    if (Math.abs(dy) < h) scrubTo((scrubbing ? target : film.currentTime) + dy / h * 4.6);   // 4.6 seconds of film per screen scrolled
-    pinned = false;
-  }
-  if (!pinned) hero.classList.toggle('walk', y > h * .16);
+  $('.top').classList.toggle('solid', scrollY > 24);
+  $('.wa').classList.toggle('show', scrollY > innerHeight * .6);
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
-document.addEventListener('visibilitychange', () => document.hidden ? film.pause() : play());
 
 /* ── Automatic slider: 3 seconds a slide, endless, restarts its timer after a manual move ── */
 const SLIDES = [
@@ -150,22 +111,20 @@ const SLIDES = [
   ['stone-tux', 's-tux', 'For the last dance', 'Stone-lapel tuxedo', 'Velvet, with stonework down the lapel and shirt front.', '#1c1a12', '#f7f1e6', '50% 10%'],
 ];
 const N = SLIDES.length, box = $('#slides');
-box.innerHTML = [0, 1, 2].flatMap(r => SLIDES.map((s, i) => `<article class="slide" ${r !== 1 ? 'aria-hidden="true"' : `aria-label="${i + 1} of ${N}"`} style="--c:${s[5]};--t:${s[6]};--o:${s[7]}"><img src="img/${s[1]}.webp" alt="${r === 1 ? esc(s[3]) : ''}"><div><p>${s[2]}</p><h3>${s[3]}</h3><p>${s[4]}</p><button class="btn line" type="button" data-show="${s[0]}" ${r !== 1 ? 'tabindex="-1"' : ''}>See this look</button></div></article>`)).join('');
+box.innerHTML = [0, 1, 2].flatMap(r => SLIDES.map((s, i) => `<article class="slide" ${r !== 1 ? 'aria-hidden="true"' : `aria-label="${i + 1} of ${N}"`} style="--c:${s[5]};--t:${s[6]};--o:${s[7]}"><img src="img/${s[1]}.webp?v=2" alt="${r === 1 ? esc(s[3]) : ''}"><div><p>${s[2]}</p><h3>${s[3]}</h3><p>${s[4]}</p><button class="btn line" type="button" data-show="${s[0]}" ${r !== 1 ? 'tabindex="-1"' : ''}>See this look</button></div></article>`)).join('');
 $('#dots').innerHTML = SLIDES.map((s, i) => `<button type="button" data-dot="${i}" aria-label="Show ${esc(s[3])}"></button>`).join('');
 const cards = [...box.children], step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-let cur = N, auto = false, timer, sHeld = calm, sSeen = false, settle;
+let cur = N, auto = false, timer, sSeen = false, settle;
 const at = i => i * step();
 const jump = i => { box.style.scrollSnapType = 'none'; box.scrollTo({ left: at(i), behavior: 'instant' }); box.offsetWidth; box.style.scrollSnapType = ''; cur = i; mark(); };
 const mark = () => { cards.forEach((c, i) => c.classList.toggle('on', i === cur)); [...$('#dots').children].forEach((d, i) => { d.classList.toggle('on', i === cur % N); d.setAttribute('aria-current', i === cur % N); }); };
 const go = i => { if (i < 0 || i >= 3 * N) return; cur = i; auto = true; box.scrollTo({ left: at(i), behavior: calm ? 'instant' : 'smooth' }); mark(); arm(); };
-const arm = () => { clearTimeout(timer); if (!sHeld && sSeen && !document.hidden) timer = setTimeout(() => go(cur + 1), 3000); };
+const arm = () => { clearTimeout(timer); if (!calm && sSeen && !document.hidden) timer = setTimeout(() => go(cur + 1), 3000); };
 box.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => {
   cur = Math.round(box.scrollLeft / step()); if (cur < N || cur >= 2 * N) { cards.forEach(c => c.style.transition = 'none'); jump(N + cur % N); requestAnimationFrame(() => requestAnimationFrame(() => cards.forEach(c => c.style.transition = ''))); } else mark(); if (!auto) arm(); auto = false; }, 140); });
 $('#sPrev').onclick = () => go(cur - 1); $('#sNext').onclick = () => go(cur + 1);
 $('#dots').onclick = e => { const d = e.target.closest('[data-dot]'); if (d) go(N + +d.dataset.dot); };
 box.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } };
-const sBtn = $('#sPause'), sMark = () => { sBtn.classList.toggle('off', sHeld); sBtn.setAttribute('aria-label', sHeld ? 'Play the slider' : 'Pause the slider'); };
-sBtn.onclick = () => { sHeld = !sHeld; sMark(); arm(); }; sMark();
 new IntersectionObserver(([e]) => { sSeen = e.isIntersecting; arm(); }, { threshold: .3 }).observe(box);
 document.addEventListener('visibilitychange', arm);
 jump(N);
@@ -216,7 +175,7 @@ const rolled = new IntersectionObserver(([e]) => { if (e.isIntersecting) { rollI
 /* ── Occasions ── */
 const FACE = { wedding: 's-ivory', sangeet: 'p-plum-lehenga', haldi: 's-kurta', engagement: 'p-blush-lehenga', reception: 's-green', cocktail: 'p-sequin', screen: 'p-anarkali', stage: 's-burgundy' };
 $('#occList').innerHTML = Object.entries(OCC).map(([k, v]) => { const n = PIECES.filter(p => p.occ.includes(k)).length; return `<li><button type="button" data-occ="${k}">${v} <small>${n} pieces</small></button></li>`; }).join('');
-$('#occPic').innerHTML = Object.entries(FACE).map(([k, f]) => `<img src="img/${f}.webp" alt="" data-face="${k}" loading="lazy">`).join('');
+$('#occPic').innerHTML = Object.entries(FACE).map(([k, f]) => `<img src="img/${f}.webp?v=2" alt="" data-face="${k}" loading="lazy">`).join('');
 function face(k) {
   const on = $('#occPic .on'); if (on?.dataset.face === k) return;
   $$('#occPic img').forEach(i => { i.classList.toggle('was', i === on); i.classList.toggle('on', i.dataset.face === k); });

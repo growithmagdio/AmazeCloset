@@ -9,7 +9,7 @@
 <meta property="og:description" content="Premium costumes on hire for celebrations and for costume designers.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amazecloset.vercel.app/">
-<meta property="og:image" content="https://amazecloset.vercel.app/img/share.jpg">
+<meta property="og:image" content="https://amazecloset.vercel.app/img/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,25 +36,19 @@
 </header>
 
 <main>
-<!-- ───────── Hero film: plays by itself, and scrolling drives it ───────── -->
+<!-- ───────── Hero film: plays by itself on a loop ───────── -->
 <section class="hero" id="home" aria-label="AmazeCloset">
   <div class="stage">
     <video id="film" muted playsinline loop preload="auto" aria-label="Costumes are wheeled in on a brass rail, then four people each present a piece: a midnight velvet sherwani, a crimson velvet sherwani, an ivory gown and a black velvet coat"></video>
     <div class="scrim"></div>
     <div class="say">
-      <div class="open" id="heroOpen">
+      <div class="open">
         <h1>Dress <br>the part.</h1>
         <p>Premium costumes on hire in Chennai, for weddings and celebrations, and for the costume designers who dress the screen.</p>
         <p class="go"><a class="btn gold" href="#wardrobe">Browse the wardrobe</a> <a class="btn line" href="#designers">For costume designers</a></p>
       </div>
-      <div class="act" id="heroAct" aria-hidden="true">
-        <h2 id="actName"></h2>
-        <p id="actLine"></p>
-        <p class="go"><button class="btn gold" type="button" id="actBtn">View this piece</button></p>
-      </div>
     </div>
     <div class="cue">
-      <button type="button" id="filmPause" aria-label="Pause the film"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="pa" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>
       <div class="acts" id="acts"></div>
     </div>
   </div>
@@ -80,7 +74,7 @@
     <button class="arr prev" type="button" id="sPrev" aria-label="Previous look"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     <button class="arr next" type="button" id="sNext" aria-label="Next look"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
-  <div class="dots"><span id="dots"></span><button type="button" id="sPause" aria-label="Pause the slider"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="pa" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button></div>
+  <div class="dots"><span id="dots"></span></div>
 </section>
 
 <!-- ───────── The wardrobe, hanging on a rail ───────── -->
@@ -153,7 +147,7 @@
       <li><h3>Return</h3><p>Hand it back as you wore it. No dry cleaner, no storage.</p></li>
     </ol>
     <div class="house">
-      <figure><img src="img/stage.webp" alt="An ivory embroidered gown presented beside a rail of sherwanis" loading="lazy"></figure>
+      <figure><img src="img/stage.webp?v=2" alt="An ivory embroidered gown presented beside a rail of sherwanis" loading="lazy"></figure>
       <div>
         <h3>From the house of AmazeFab</h3>
         <p>AmazeCloset comes from the team behind AmazeFab, the luxury garment care company in Chennai. Every costume on our rail is looked after by people who do this for a living.</p>
