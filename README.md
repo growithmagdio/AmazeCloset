@@ -33,7 +33,7 @@ Use `Women`, `Men` or `Pairs`. Occasions are `wedding sangeet haldi engagement r
 
 **Change the phone number or email:** edit `WA` and `MAIL` at the top of `site.js`, and search for `96007` and `service@` in `index.html`.
 
-**Replace the hero film:** if the timing changes, update the start times in `ACTS`, and `LOOP`, in `site.js`.
+**Replace the hero film:** swap `media/film.mp4` (wide) and `media/film-tall.mp4` (phones). It plays and loops by itself.
 
 **Replacing a photo or film under the same name:** raise its `?v=2` to `?v=3` in `site.js` or `index.html`, so returning visitors get the new file.
 

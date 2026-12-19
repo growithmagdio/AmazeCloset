@@ -71,27 +71,17 @@ document.addEventListener('click', e => {
 $('#openList').onclick = () => $('#list').showModal();
 $('#openMenu').onclick = () => $('#menu').showModal();
 
-/* ── Hero film: plays and loops by itself. The chapter names jump to each costume. ── */
-const ACTS = [[0, 'The rail'], [2.25, 'Midnight velvet'], [4, 'Crimson velvet'], [5.708, 'Ivory gown'], [7.542, 'Black velvet'], [8.958, 'Everyone, once more']];
-const LOOP = 13.96, RATE = .9;
+/* ── Hero film: plays and loops by itself. ── */
+const RATE = .9;
 const film = $('#film'), hero = $('.hero');
-$('#acts').innerHTML = ACTS.map((a, i) => `<button type="button" data-act="${i}" aria-label="Show: ${a[1]}">${a[1]}<i></i></button>`).join('');
 const tall = matchMedia('(max-aspect-ratio:4/5)').matches, src = tall ? 'media/film-tall.mp4?v=2' : 'media/film.mp4?v=2';
 film.poster = tall ? 'img/poster-tall.webp?v=2' : 'img/poster.webp?v=2';
 film.src = src;
-let act = -1, inView = true;
+let inView = true;
 film.defaultPlaybackRate = film.playbackRate = RATE;
 const play = () => { if (!calm && inView && !document.hidden) film.play().catch(() => {}); };
 film.addEventListener('canplay', play);
-$('#acts').onclick = e => { const b = e.target.closest('[data-act]'); if (b) { const i = +b.dataset.act; film.currentTime = ACTS[i][0] + (i ? .3 : 0); play(); } };
-function tick() {
-  const t = film.currentTime, i = t >= LOOP ? 0 : Math.max(0, ACTS.findLastIndex(a => t >= a[0] - .02));
-  const end = ACTS[i + 1]?.[0] ?? LOOP, b = [...$('#acts').children];
-  if (i !== act) { act = i; b.forEach((x, k) => x.classList.toggle('on', k === i)); }
-  b.forEach((x, k) => x.style.setProperty('--p', k < i ? 1 : k > i ? 0 : Math.min(1, Math.max(0, (t - ACTS[i][0]) / (end - ACTS[i][0])))));
-  if (inView) requestAnimationFrame(tick);
-}
-new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) { play(); requestAnimationFrame(tick); } else film.pause(); }).observe(hero);
+new IntersectionObserver(([e]) => { inView = e.isIntersecting; inView ? play() : film.pause(); }).observe(hero);
 document.addEventListener('visibilitychange', () => document.hidden ? film.pause() : play());
 
 function onScroll() {

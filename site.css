@@ -48,15 +48,9 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .stage{position:relative;height:100vh;height:100svh;overflow:hidden}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;background:#1b100b center/cover}
 .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,11,7,.92) 0,rgba(20,11,7,.3) 22%,rgba(20,11,7,0) 40%),linear-gradient(to right,rgba(20,11,7,.86) 0,rgba(20,11,7,.6) 24%,rgba(20,11,7,0) 46%),linear-gradient(to bottom,rgba(20,11,7,.6),rgba(20,11,7,0) 20%)}
-.say{position:absolute;inset:auto var(--gut) clamp(104px,13vh,136px)}
+.say{position:absolute;inset:auto var(--gut) clamp(40px,8vh,84px)}
 .open h1{font-size:clamp(54px,8.2vw,150px);line-height:.92;margin-left:-.04em}
 .open p:not(.go){max-width:25em;margin:18px 0 24px;font-size:clamp(17px,1.35vw,20px)}
-.cue{position:absolute;inset:auto var(--gut) clamp(20px,3.4vh,36px);display:flex;gap:20px;align-items:center}
-.acts{flex:1;display:grid;grid-template-columns:repeat(5,1fr) 1.6fr;gap:10px}
-.acts button{text-align:left;min-height:44px;font-size:15px;font-weight:500;opacity:.72;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
-.acts button:hover,.acts .on{opacity:1}
-.acts i{display:block;height:2px;background:rgba(247,241,230,.32);position:relative;overflow:hidden}
-.acts i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:0 0}
 
 /* Two ways in */
 .doors{display:flex;height:min(86vh,860px);background:var(--stage)}
@@ -222,8 +216,7 @@ dialog::backdrop{background:rgba(20,11,7,.72)}
   .stage video{object-position:50% 20%}
   .scrim{background:linear-gradient(to top,rgba(20,11,7,.96) 12%,rgba(20,11,7,.7) 36%,rgba(20,11,7,0) 66%),linear-gradient(to bottom,rgba(20,11,7,.6),rgba(20,11,7,0) 18%)}
   .open h1{font-size:clamp(54px,17.4vw,100px)}
-  .acts button{font-size:0;gap:0;min-height:44px;justify-content:center}.acts{gap:6px}.acts i{height:3px}
-  .say{bottom:92px}
+  .say{bottom:40px}
   .doors{flex-direction:column;height:auto}.door{flex:none!important;height:74vh}
   .view{--w:86vw}.slide{height:590px}
   .slide img{width:100%;height:64%;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
