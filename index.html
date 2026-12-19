@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AmazeCloset | Premium costume hire in Chennai</title>
+<meta name="description" content="Hire premium costumes in Chennai. Sherwanis, lehengas, gowns and matched pairs for weddings and celebrations, and for costume designers working in film, advertising and stage.">
+<meta property="og:title" content="AmazeCloset | Premium costume hire in Chennai">
+<meta property="og:description" content="Premium costumes on hire for celebrations and for costume designers.">
+<meta name="theme-color" content="#1b100b">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"AmazeCloset","description":"Premium costume and occasionwear hire for celebrations and for costume designers.","telephone":"+91 96007 27200","email":"service@amazefab.com","address":{"@type":"PostalAddress","addressLocality":"Thiruvanmiyur, Chennai","postalCode":"600041","addressRegion":"Tamil Nadu","addressCountry":"IN"}}</script>
+</head>
+<body>
+<a class="skip" href="#wardrobe">Skip to the wardrobe</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#home" aria-label="AmazeCloset, home"><img src="img/logo.webp" alt="AmazeCloset" width="1400" height="410"></a>
+  <nav class="links" aria-label="Main">
+    <a href="#wardrobe">Wardrobe</a>
+    <a href="#occasions">Occasions</a>
+    <a href="#designers">For costume designers</a>
+    <a href="#care">How it works</a>
+    <a href="#enquire">Enquire</a>
+  </nav>
+  <button class="bag" id="openList" type="button">Hire list <b id="bagN">0</b></button>
+  <button class="burger" id="openMenu" type="button" aria-label="Open menu"><i></i><i></i></button>
+</header>
+
+<main>
+<!-- ───────── Hero film: plays by itself, and scrolling drives it ───────── -->
+<section class="hero" id="home" aria-label="AmazeCloset">
+  <div class="stage">
+    <video id="film" muted playsinline loop preload="auto" aria-label="Costumes are wheeled in on a brass rail, then four people each present a piece: a midnight velvet sherwani, a crimson velvet sherwani, an ivory gown and a black velvet coat"></video>
+    <div class="scrim"></div>
+    <div class="say">
+      <div class="open" id="heroOpen">
+        <h1>Dress <br>the part.</h1>
+        <p>Premium costumes on hire in Chennai, for weddings and celebrations, and for the costume designers who dress the screen.</p>
+        <p class="go"><a class="btn gold" href="#wardrobe">Browse the wardrobe</a> <a class="btn line" href="#designers">For costume designers</a></p>
+      </div>
+      <div class="act" id="heroAct" aria-hidden="true">
+        <h2 id="actName"></h2>
+        <p id="actLine"></p>
+        <p class="go"><button class="btn gold" type="button" id="actBtn">View this piece</button></p>
+      </div>
+    </div>
+    <div class="cue">
+      <button type="button" id="filmPause" aria-label="Pause the film"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="pa" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>
+      <div class="acts" id="acts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── Two ways in ───────── -->
+<section class="doors" aria-label="Who we hire to">
+  <a class="door" href="#wardrobe">
+    <img src="img/boutique.webp" alt="Plum lehenga between a sage kurta and a blush sherwani in a boutique window" loading="lazy">
+    <span><strong>You have an invitation</strong><em>Weddings, sangeets, receptions and every party around them.</em><b class="btn line">Hire for a celebration</b></span>
+  </a>
+  <a class="door" href="#designers">
+    <img src="img/board.webp" alt="A costume designer's board of portraits and fabric swatches" loading="lazy">
+    <span><strong>You have a script</strong><em>Film, series, advertising, music video and stage, pulled to your brief.</em><b class="btn line">Hire for a production</b></span>
+  </a>
+</section>
+
+<!-- ───────── Automatic slider ───────── -->
+<section class="edit" aria-roledescription="carousel" aria-label="Featured looks">
+  <h2>Start with these</h2>
+  <div class="view">
+    <div class="slides" id="slides" tabindex="0"></div>
+    <button class="arr prev" type="button" id="sPrev" aria-label="Previous look"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button class="arr next" type="button" id="sNext" aria-label="Next look"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <div class="dots"><span id="dots"></span><button type="button" id="sPause" aria-label="Pause the slider"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="pa" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button></div>
+</section>
+
+<!-- ───────── The wardrobe, hanging on a rail ───────── -->
+<section class="ward" id="wardrobe">
+  <div class="wrap head">
+    <h2>The wardrobe</h2>
+    <p>Slide along the rail. Add what you like to your hire list, and send the whole list to us on WhatsApp.</p>
+  </div>
+  <div class="wrap tools">
+    <div class="chips" id="who" role="group" aria-label="Show"></div>
+    <label>Occasion <select id="occ"></select></label>
+    <button class="text" type="button" id="layout" aria-pressed="false">See all together</button>
+  </div>
+  <div class="railbox" id="railbox">
+    <div class="rail" id="rail" tabindex="0" aria-label="Pieces on the rail"></div>
+  </div>
+  <div class="wrap foot"><p id="count" aria-live="polite"></p><p class="nudge"><button type="button" id="rPrev" aria-label="Slide the rail left"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" id="rNext" aria-label="Slide the rail right"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></p></div>
+</section>
+
+<!-- ───────── Occasions ───────── -->
+<section class="occs" id="occasions">
+  <div class="wrap two">
+    <div>
+      <h2>What are you dressing for?</h2>
+      <ul id="occList"></ul>
+    </div>
+    <div class="pic" id="occPic" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ───────── B2B ───────── -->
+<section class="crew" id="designers">
+  <div class="wide"><img src="img/atelier.webp" alt="Four costumes on a brass rail in an atelier, beside a board of fabric swatches and character portraits" loading="lazy"></div>
+  <div class="wrap two">
+    <div class="txt">
+      <h2>For the people who dress the screen</h2>
+      <p>You design the character. We keep the wardrobe behind you, so a court scene or a wedding song doesn't have to be stitched from nothing.</p>
+      <p class="go"><button class="btn gold" type="button" data-mode="production">Send a production brief</button></p>
+    </div>
+    <div class="sheet">
+      <p class="pin">Costume call sheet <small>Sample, to show what helps us</small></p>
+      <table>
+        <thead><tr><th>Character</th><th>Look</th><th>Pieces</th><th>On set</th></tr></thead>
+        <tbody>
+          <tr><td>The groom</td><td>Crimson velvet sherwani</td><td>2, one spare</td><td>Day 4 to 6</td></tr>
+          <tr><td>His sister</td><td>Plum gota lehenga</td><td>1</td><td>Day 4 to 5</td></tr>
+          <tr><td>The singer</td><td>Black sequin gown</td><td>1</td><td>Day 7</td></tr>
+          <tr><td>Visiting court</td><td>Bottle green velvet pair</td><td>1 pair</td><td>Day 9 to 11</td></tr>
+        </tbody>
+      </table>
+      <p class="hand">Actor measurements on page two. Please hold the velvet, the hall is booked.</p>
+    </div>
+  </div>
+  <dl class="wrap ways">
+    <div><dt>Pull by character</dt><dd>Send the role, the period and the mood. We come back with pieces from the rail that fit it.</dd></div>
+    <div><dt>Plan by shoot date</dt><dd>Tell us the first and last day on set, and we check every piece against those dates.</dd></div>
+    <div><dt>Ask for doubles</dt><dd>Stunts, rain and retakes need a spare. Put it on the sheet and we'll tell you what we can match.</dd></div>
+    <div><dt>Send it back as it is</dt><dd>Make-up, dust and stage sweat are part of the work. Garment care is our family's trade.</dd></div>
+  </dl>
+</section>
+
+<!-- ───────── How it works + care ───────── -->
+<section class="care" id="care">
+  <div class="wrap">
+    <h2>Wear it. Send it back. The cleaning is ours.</h2>
+    <ol class="steps">
+      <li><h3>Choose</h3><p>Add pieces to your hire list and tell us your date.</p></li>
+      <li><h3>Confirm</h3><p>We reply with availability, hire fee, deposit and sizing, in writing, before you pay anything.</p></li>
+      <li><h3>Wear</h3><p>It reaches you pressed and ready for the evening.</p></li>
+      <li><h3>Return</h3><p>Hand it back as you wore it. No dry cleaner, no storage.</p></li>
+    </ol>
+    <div class="house">
+      <figure><img src="img/stage.webp" alt="An ivory embroidered gown presented beside a rail of sherwanis" loading="lazy"></figure>
+      <div>
+        <h3>From the house of AmazeFab</h3>
+        <p>AmazeCloset comes from the team behind AmazeFab, the luxury garment care company in Chennai. Every costume on our rail is looked after by people who do this for a living.</p>
+        <dl>
+          <div><dt>30<i>+</i></dt><dd>years of garment care expertise</dd></div>
+          <div><dt>65</dt><dd>years of family fabric care heritage</dd></div>
+          <div><dt>7</dt><dd>care steps from pickup to return</dd></div>
+        </dl>
+        <p><a class="text" href="https://amazefab.com/" target="_blank" rel="noopener">Visit amazefab.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── Enquiry ───────── -->
+<section class="ask" id="enquire">
+  <div class="wrap two">
+    <div>
+      <h2>Tell us the date</h2>
+      <p>Fill in what you know. Your message opens in WhatsApp, ready to send, with anything on your hire list included.</p>
+      <ul class="reach">
+        <li><span>Call</span><a href="tel:+919600727200">+91 96007 27200</a></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/919600727200" target="_blank" rel="noopener">+91 96007 27200</a></li>
+        <li><span>Email</span><a href="mailto:service@amazefab.com">service@amazefab.com</a></li>
+        <li><span>Find us</span><a href="https://www.google.com/maps/search/?api=1&query=Thiruvanmiyur%2C%20Chennai%20600041" target="_blank" rel="noopener">Thiruvanmiyur, Chennai 600041</a></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <fieldset class="seg"><legend>This hire is for</legend>
+        <input type="radio" name="mode" id="m-celebration" value="celebration" checked><label for="m-celebration">A celebration</label>
+        <input type="radio" name="mode" id="m-production" value="production"><label for="m-production">A production</label>
+      </fieldset>
+      <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="err" id="e-name"></p></div>
+      <div class="f prod"><label for="f-project">Production or company</label><input id="f-project" name="project" autocomplete="organization"></div>
+      <div class="f cel"><label for="f-occasion">Occasion</label><select id="f-occasion" name="occasion"></select></div>
+      <div class="f prod"><label for="f-type">Type of work</label><select id="f-type" name="type"><option>Feature film</option><option>Web series</option><option>Advertisement</option><option>Music video</option><option>Stage or dance</option><option>Photo shoot</option></select></div>
+      <div class="f"><label for="f-from"><span class="cel">Event date</span><span class="prod">First day on set</span></label><input id="f-from" name="from" type="date"><p class="err" id="e-from"></p></div>
+      <div class="f prod"><label for="f-to">Last day on set</label><input id="f-to" name="to" type="date"></div>
+      <div class="f"><label for="f-city">City</label><input id="f-city" name="city" autocomplete="address-level2"></div>
+      <div class="f full"><label for="f-note"><span class="cel">Sizes, colours, who it is for</span><span class="prod">Characters, number of looks, period</span></label><textarea id="f-note" name="note" rows="3"></textarea></div>
+      <p class="picked full" id="picked"></p>
+      <p class="full go"><a class="btn gold" id="send" href="https://wa.me/919600727200" target="_blank" rel="noopener">Open in WhatsApp</a> <a class="text" id="sendMail" href="mailto:service@amazefab.com">Send by email instead</a></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <img class="sign" src="img/logo.webp" alt="AmazeCloset" width="1400" height="410" loading="lazy">
+    <div class="cols">
+      <p>Premium costumes on hire, for celebrations and for costume designers.</p>
+      <nav aria-label="Footer"><a href="#wardrobe">Wardrobe</a><a href="#occasions">Occasions</a><a href="#designers">For costume designers</a><a href="#care">How it works</a><a href="#enquire">Enquire</a></nav>
+      <p><a href="tel:+919600727200">+91 96007 27200</a><br><a href="mailto:service@amazefab.com">service@amazefab.com</a><br>Thiruvanmiyur, Chennai 600041</p>
+    </div>
+    <p class="fine">© 2026 AmazeCloset. Garment care by <a href="https://amazefab.com/" target="_blank" rel="noopener">AmazeFab</a>.</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/919600727200" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.600-1.600l-.4-.2-3.900 1 1-3.800-.2-.4A10.600 10.600 0 1 1 16 26.600Zm5.900-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.700 8.700 0 0 1-4.300-3.800c-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.6l-1-2.300c-.3-.6-.5-.5-.7-.500h-.6c-.2 0-.6.100-.9.400a3.700 3.700 0 0 0-1.100 2.700c0 1.600 1.100 3.100 1.300 3.300s2.300 3.500 5.500 4.900c2 .9 2.800.9 3.800.8.600-.1 1.900-.8 2.100-1.500s.3-1.400.2-1.500-.3-.2-.6-.4Z"/></svg></a>
+
+<dialog id="menu" class="menu" aria-label="Menu"><button class="x" type="button" data-close aria-label="Close">Close</button><nav><a href="#wardrobe">Wardrobe</a><a href="#occasions">Occasions</a><a href="#designers">For costume designers</a><a href="#care">How it works</a><a href="#enquire">Enquire</a></nav><p><a href="tel:+919600727200">+91 96007 27200</a></p></dialog>
+
+<dialog id="piece" class="piece" aria-labelledby="pName"><button class="x" type="button" data-close aria-label="Close">Close</button>
+  <img id="pImg" alt="">
+  <div><h2 id="pName"></h2><p id="pLine"></p><p class="tags" id="pOcc"></p>
+  <p class="ask1">Hire fee, deposit and sizes depend on your dates. Ask and we'll confirm all three together.</p>
+  <p class="go"><button class="btn gold" type="button" id="pAdd"></button> <a class="text" id="pAsk" target="_blank" rel="noopener" href="https://wa.me/919600727200">Ask about this piece</a></p></div>
+</dialog>
+
+<dialog id="list" class="list" aria-labelledby="lT"><button class="x" type="button" data-close aria-label="Close">Close</button>
+  <h2 id="lT">Your hire list</h2><ul id="lItems"></ul>
+  <p id="lEmpty">Nothing here yet. Add a few pieces from the rail and we'll check them all against your date.</p>
+  <p class="go" id="lGo"><a class="btn gold" id="lSend" target="_blank" rel="noopener" href="https://wa.me/919600727200">Send list on WhatsApp</a> <a class="text" href="#enquire" data-close>Add dates first</a></p>
+</dialog>
+
+<script src="site.js"></script>
+</body>
+</html>
