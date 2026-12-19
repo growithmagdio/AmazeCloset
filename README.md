@@ -37,4 +37,6 @@ Use `Women`, `Men` or `Pairs`. Occasions are `wedding sangeet haldi engagement r
 
 ## Deploy
 
-Vercel deploys every push to `main`.
+Vercel deploys every push to `main` to https://amazecloset.vercel.app.
+
+When the real domain is connected, replace `amazecloset.vercel.app` in the `og:` tags in `index.html`.
